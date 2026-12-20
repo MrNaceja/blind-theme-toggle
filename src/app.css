@@ -1,0 +1,1103 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Feel of the theme switch: how long the new theme takes to descend, and how. */
+:root {
+  --travel-ms: 680ms;
+  --travel-ease: cubic-bezier(0.32, 0.08, 0.08, 1);
+  --travel: 0px; /* set at release: distance from the slit to the viewport bottom */
+
+  /* Neutral theme tokens (shadcn neutral). */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0% 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0% 0 0);
+  --primary: oklch(0% 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+
+  /* Cord: one mid neutral that reads on both themes, so it never flips mid-transition. */
+  --cord: oklch(0.556 0 0);
+  --chart-1: var(--color-blue-300);
+  --chart-2: var(--color-blue-500);
+  --chart-3: var(--color-blue-600);
+  --chart-4: var(--color-blue-700);
+  --chart-5: var(--color-blue-800);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.97 0.01 17);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0% 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-foreground: oklch(0% 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  --info: var(--color-blue-500);
+  --info-foreground: var(--color-blue-700);
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-700);
+  --warning: var(--color-amber-500);
+  --warning-foreground: var(--color-amber-700);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.371 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: var(--color-blue-300);
+  --chart-2: var(--color-blue-500);
+  --chart-3: var(--color-blue-600);
+  --chart-4: var(--color-blue-700);
+  --chart-5: var(--color-blue-800);
+  --destructive: oklch(0.704 0.191 22.216);
+  --destructive-foreground: oklch(0.58 0.22 27);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+  --info: var(--color-blue-500);
+  --info-foreground: var(--color-blue-400);
+  --success: var(--color-emerald-500);
+  --success-foreground: var(--color-emerald-400);
+  --warning: var(--color-amber-500);
+  --warning-foreground: var(--color-amber-400);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-caret-blink: caret-blink 1.25s ease-out infinite;
+  --animate-slide-up: slideUp 0.2s ease-out;
+  --animate-slide-down: slideDown 0.2s ease-out;
+  --animate-slide-in: slideIn 0.2s ease-out;
+  --animate-slide-out: slideOut 0.2s ease-out;
+  --animate-marquee-x: marqueeX var(--marquee-duration) linear infinite var(--marquee-delay);
+  --animate-marquee-y: marqueeY var(--marquee-duration) linear infinite var(--marquee-delay);
+  --animate-indeterminate: indeterminate 1.5s ease-in-out infinite;
+  --animate-expand: expand 0.2s ease-out;
+  --animate-collapse: collapse 0.2s ease-out;
+  --animate-marquee-3d: marquee-3d var(--marquee-3d-duration, 20s) linear infinite;
+  --animate-animated-beam: animated-beam var(--animated-beam-duration, 5s) ease-in-out
+    var(--animated-beam-delay, 0s) infinite backwards;
+  --animate-animated-beam-reverse: animated-beam-reverse var(--animated-beam-duration, 5s)
+    ease-in-out var(--animated-beam-delay, 0s) infinite backwards;
+  --animate-animated-testimonials-in: animated-testimonials-in 200ms ease-in-out both;
+  --animate-animated-testimonials-rise: animated-testimonials-rise 400ms ease-in-out;
+  --animate-animated-testimonials-word: animated-testimonials-word 200ms ease-in-out
+    calc(var(--animated-testimonials-word, 0) * 20ms) both;
+  --animate-hello-effect-draw: hello-effect-draw var(--hello-effect-duration, 1s)
+    var(--hello-effect-ease, ease-in-out) var(--hello-effect-delay, 0s) both;
+  --animate-pin-3d-ring: pin-3d-ring 6s linear infinite;
+  --animate-pixel-image-color: pixel-image-color var(--pixel-image-duration, 1000ms)
+    cubic-bezier(0.4, 0, 0.2, 1) var(--pixel-image-color-delay, 1300ms) both;
+  --animate-pixel-image-color-again: pixel-image-color-again var(--pixel-image-duration, 1000ms)
+    cubic-bezier(0.4, 0, 0.2, 1) var(--pixel-image-color-delay, 1300ms) both;
+  --animate-pixel-image-piece: pixel-image-piece var(--pixel-image-duration, 1000ms) ease-out
+    var(--pixel-image-delay, 0ms) both;
+  --animate-pixel-image-piece-again: pixel-image-piece-again var(--pixel-image-duration, 1000ms)
+    ease-out var(--pixel-image-delay, 0ms) both;
+  --animate-canvas-edge-dot: canvas-edge-dot 2s linear infinite;
+  --animate-generated-image-in: generated-image-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-generated-image-sweep: generated-image-sweep 2s linear infinite;
+  --animate-speech-input-ring: speech-input-ring 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-flip-in: flip-in 0.2s ease-out;
+  --animate-flip-out: flip-out 0.2s ease-out;
+  --animate-drawer-slide-in-bottom: drawer-slide-in-bottom 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-drawer-slide-out-bottom: drawer-slide-out-bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-drawer-slide-in-top: drawer-slide-in-top 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-drawer-slide-out-top: drawer-slide-out-top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-drawer-slide-in-left: drawer-slide-in-left 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-drawer-slide-out-left: drawer-slide-out-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-drawer-slide-in-right: drawer-slide-in-right 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-drawer-slide-out-right: drawer-slide-out-right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --animate-in: enter var(--tw-animation-duration, var(--tw-duration, 150ms)) var(--tw-ease, ease)
+    var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1)
+    var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+  --animate-out: exit var(--tw-animation-duration, var(--tw-duration, 150ms)) var(--tw-ease, ease)
+    var(--tw-animation-delay, 0s) var(--tw-animation-iteration-count, 1)
+    var(--tw-animation-direction, normal) var(--tw-animation-fill-mode, none);
+  --font-heading: var(--font-heading, ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(--font-mono, ui-monospace, monospace);
+  --font-sans: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+  --percentage-0: 0;
+  --percentage-5: 0.05;
+  --percentage-10: 0.1;
+  --percentage-15: 0.15;
+  --percentage-20: 0.2;
+  --percentage-25: 0.25;
+  --percentage-30: 0.3;
+  --percentage-35: 0.35;
+  --percentage-40: 0.4;
+  --percentage-45: 0.45;
+  --percentage-50: 0.5;
+  --percentage-55: 0.55;
+  --percentage-60: 0.6;
+  --percentage-65: 0.65;
+  --percentage-70: 0.7;
+  --percentage-75: 0.75;
+  --percentage-80: 0.8;
+  --percentage-85: 0.85;
+  --percentage-90: 0.9;
+  --percentage-95: 0.95;
+  --percentage-100: 1;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar: var(--sidebar);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive: var(--destructive);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning: var(--warning);
+  --color-success-foreground: var(--success-foreground);
+  --color-success: var(--success);
+  --color-info-foreground: var(--info-foreground);
+  --color-info: var(--info);
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(
+        --radix-accordion-content-height,
+        var(
+          --accordion-panel-height,
+          var(
+            --disclosure-panel-height,
+            var(--radix-collapsible-content-height, var(--collapsible-panel-height, auto))
+          )
+        )
+      );
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(
+        --radix-accordion-content-height,
+        var(
+          --accordion-panel-height,
+          var(
+            --disclosure-panel-height,
+            var(--radix-collapsible-content-height, var(--collapsible-panel-height, auto))
+          )
+        )
+      );
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes caret-blink {
+    0%,
+    70%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes slideUp {
+    from {
+      height: var(--height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes slideDown {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--height);
+    }
+  }
+  @keyframes slideIn {
+    from {
+      width: 0;
+    }
+    to {
+      width: var(--width);
+    }
+  }
+  @keyframes slideOut {
+    from {
+      width: var(--width);
+    }
+    to {
+      width: 0;
+    }
+  }
+  @keyframes marqueeX {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(var(--marquee-translate));
+    }
+  }
+  @keyframes marqueeY {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(var(--marquee-translate));
+    }
+  }
+  @keyframes expand {
+    from {
+      height: var(--collapsed-height, 0);
+    }
+    to {
+      height: var(
+        --radix-collapsible-content-height,
+        var(--collapsible-panel-height, var(--height, auto))
+      );
+    }
+  }
+  @keyframes collapse {
+    from {
+      height: var(
+        --radix-collapsible-content-height,
+        var(--collapsible-panel-height, var(--height, auto))
+      );
+    }
+    to {
+      height: var(--collapsed-height, 0);
+    }
+  }
+  @keyframes indeterminate {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(400%);
+    }
+  }
+  @keyframes flip-in {
+    from {
+      transform: rotateY(180deg);
+    }
+    to {
+      transform: rotateY(0deg);
+    }
+  }
+  @keyframes flip-out {
+    from {
+      transform: rotateY(0deg);
+    }
+    to {
+      transform: rotateY(180deg);
+    }
+  }
+  @keyframes drawer-slide-in-bottom {
+    from {
+      transform: translate3d(0, 100%, 0);
+    }
+    to {
+      transform: translate3d(var(--drawer-translate-x, 0), var(--drawer-translate-y, 0), 0);
+    }
+  }
+  @keyframes drawer-slide-out-bottom {
+    from {
+      transform: translate3d(var(--drawer-translate-x, 0), var(--drawer-translate-y, 0), 0);
+    }
+    to {
+      transform: translate3d(0, 100%, 0);
+    }
+  }
+  @keyframes drawer-slide-in-top {
+    from {
+      transform: translate3d(0, -100%, 0);
+    }
+    to {
+      transform: translate3d(var(--drawer-translate-x, 0), var(--drawer-translate-y, 0), 0);
+    }
+  }
+  @keyframes drawer-slide-out-top {
+    from {
+      transform: translate3d(var(--drawer-translate-x, 0), var(--drawer-translate-y, 0), 0);
+    }
+    to {
+      transform: translate3d(0, -100%, 0);
+    }
+  }
+  @keyframes drawer-slide-in-left {
+    from {
+      transform: translate3d(-100%, 0, 0);
+    }
+    to {
+      transform: translate3d(var(--drawer-translate-x, 0), var(--drawer-translate-y, 0), 0);
+    }
+  }
+  @keyframes drawer-slide-out-left {
+    from {
+      transform: translate3d(var(--drawer-translate-x, 0), var(--drawer-translate-y, 0), 0);
+    }
+    to {
+      transform: translate3d(-100%, 0, 0);
+    }
+  }
+  @keyframes drawer-slide-in-right {
+    from {
+      transform: translate3d(100%, 0, 0);
+    }
+    to {
+      transform: translate3d(var(--drawer-translate-x, 0), var(--drawer-translate-y, 0), 0);
+    }
+  }
+  @keyframes drawer-slide-out-right {
+    from {
+      transform: translate3d(var(--drawer-translate-x, 0), var(--drawer-translate-y, 0), 0);
+    }
+    to {
+      transform: translate3d(100%, 0, 0);
+    }
+  }
+  @keyframes marquee-3d {
+    from {
+      transform: translateY(calc(100% / 6));
+    }
+    to {
+      transform: translateY(calc(100% / -6));
+    }
+  }
+  @keyframes animated-beam {
+    from {
+      stroke-dashoffset: var(--animated-beam-length);
+    }
+    to {
+      stroke-dashoffset: calc(var(--animated-beam-length) - 1.45px);
+    }
+  }
+  @keyframes animated-beam-reverse {
+    from {
+      stroke-dashoffset: -1px;
+    }
+    to {
+      stroke-dashoffset: 0.45px;
+    }
+  }
+  @keyframes animated-testimonials-in {
+    from {
+      opacity: 0;
+      translate: 0 1.25rem;
+    }
+  }
+  @keyframes animated-testimonials-rise {
+    50% {
+      translate: 0 -25%;
+    }
+  }
+  @keyframes animated-testimonials-word {
+    from {
+      filter: blur(10px);
+      opacity: 0;
+      translate: 0 5px;
+    }
+  }
+  @keyframes hello-effect-draw {
+    0% {
+      opacity: 0;
+      stroke-dashoffset: 1;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes pin-3d-ring {
+    0% {
+      opacity: 0;
+      scale: 0;
+    }
+    33% {
+      opacity: 1;
+    }
+    66% {
+      opacity: 0.5;
+    }
+    100% {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+  @keyframes pixel-image-color {
+    from {
+      filter: grayscale(1);
+    }
+    to {
+      filter: grayscale(0);
+    }
+  }
+  @keyframes pixel-image-color-again {
+    from {
+      filter: grayscale(1);
+    }
+    to {
+      filter: grayscale(0);
+    }
+  }
+  @keyframes pixel-image-piece {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes pixel-image-piece-again {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes canvas-edge-dot {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -1;
+    }
+  }
+  @keyframes generated-image-in {
+    from {
+      filter: blur(12px);
+      opacity: 0;
+      scale: 1.04;
+    }
+  }
+  @keyframes generated-image-sweep {
+    from {
+      translate: -100% 0;
+    }
+    to {
+      translate: 100% 0;
+    }
+  }
+  @keyframes speech-input-ring {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.8);
+    }
+  }
+  @keyframes enter {
+    from {
+      filter: blur(var(--tw-enter-blur, 0));
+      opacity: var(--tw-enter-opacity, 1);
+      transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0)
+        scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), var(--tw-enter-scale, 1))
+        rotate(var(--tw-enter-rotate, 0));
+    }
+  }
+  @keyframes exit {
+    to {
+      filter: blur(var(--tw-exit-blur, 0));
+      opacity: var(--tw-exit-opacity, 1);
+      transform: translate3d(var(--tw-exit-translate-x, 0), var(--tw-exit-translate-y, 0), 0)
+        scale3d(var(--tw-exit-scale, 1), var(--tw-exit-scale, 1), var(--tw-exit-scale, 1))
+        rotate(var(--tw-exit-rotate, 0));
+    }
+  }
+}
+
+:root {
+  background: var(--background);
+  color: var(--foreground);
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+    @apply border-border outline-ring/50 ring-ring;
+  }
+  ::selection {
+    @apply bg-primary/80 text-primary-foreground;
+  }
+  body {
+    @apply bg-background text-foreground flex min-h-svh flex-col font-sans;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply antialiased;
+  }
+  main {
+    @apply flex-1 flex flex-col;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+/* While the theme switches, components must not animate their own colors. */
+.theme-switching {
+  touch-action: none; /* a touch landing on the page mid-switch can still grab the cord */
+}
+
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+/*
+ * Slit and halo. Colors come from data-to (the theme being revealed), not from the page theme.
+ * Revealing light: white core and a halo that falls off fast near the slit.
+ * Revealing dark: the dark background as slit and a black shadow.
+ */
+.edge {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 400px;
+  z-index: 50;
+  pointer-events: none;
+  view-transition-name: edge;
+}
+
+.edge-slit {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 14px;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.edge-halo {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 380px;
+  opacity: 0;
+  transform-origin: top;
+  mask-image: linear-gradient(to right, rgb(0 0 0 / 0.5), #000 30%, #000 70%, rgb(0 0 0 / 0.5));
+}
+
+.edge[data-to="light"] .edge-slit {
+  background: oklch(1 0 0);
+}
+
+.edge[data-to="light"] .edge-halo {
+  background: linear-gradient(
+    rgb(255 255 255 / 0.7) 0%,
+    rgb(255 255 255 / 0.5) 4%,
+    rgb(255 255 255 / 0.36) 8.5%,
+    rgb(255 255 255 / 0.26) 14%,
+    rgb(255 255 255 / 0.18) 20%,
+    rgb(255 255 255 / 0.12) 27%,
+    rgb(255 255 255 / 0.08) 35%,
+    rgb(255 255 255 / 0.05) 44%,
+    rgb(255 255 255 / 0.03) 54%,
+    rgb(255 255 255 / 0.016) 65%,
+    rgb(255 255 255 / 0.007) 77%,
+    rgb(255 255 255 / 0.002) 89%,
+    rgb(255 255 255 / 0) 100%
+  );
+}
+
+.edge[data-to="dark"] .edge-slit {
+  background: oklch(0.145 0 0);
+}
+
+.edge[data-to="dark"] .edge-halo {
+  background: linear-gradient(
+    rgb(0 0 0 / 0.5) 0%,
+    rgb(0 0 0 / 0.418) 7.7%,
+    rgb(0 0 0 / 0.345) 15.4%,
+    rgb(0 0 0 / 0.28) 23.1%,
+    rgb(0 0 0 / 0.222) 30.8%,
+    rgb(0 0 0 / 0.171) 38.5%,
+    rgb(0 0 0 / 0.128) 46.2%,
+    rgb(0 0 0 / 0.091) 53.8%,
+    rgb(0 0 0 / 0.061) 61.5%,
+    rgb(0 0 0 / 0.037) 69.2%,
+    rgb(0 0 0 / 0.02) 76.9%,
+    rgb(0 0 0 / 0.008) 84.6%,
+    rgb(0 0 0 / 0.002) 92.3%,
+    rgb(0 0 0 / 0) 100%
+  );
+}
+
+/* Cord: hangs from the top edge of the screen near the right, above the edge. */
+.cord {
+  position: fixed;
+  top: 0;
+  left: calc(85% - 80px);
+  z-index: 51;
+  pointer-events: none;
+  view-transition-name: cord;
+}
+
+.cord-line {
+  fill: none;
+  stroke: var(--cord);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cord-line-lit {
+  stroke: url(#cord-light);
+  opacity: 0;
+}
+
+.pendant {
+  fill: var(--cord);
+}
+
+.pendant-lit {
+  fill: #fff;
+  opacity: 0;
+}
+
+.cord-hit {
+  position: fixed;
+  top: 0;
+  left: calc(85% - 80px);
+  z-index: 52;
+  pointer-events: none;
+  touch-action: none;
+}
+
+.cord-hit-line {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 24px;
+  stroke-linecap: round;
+  pointer-events: stroke;
+  cursor: grab;
+}
+
+.cord-hit-line[data-grabbing] {
+  cursor: grabbing;
+}
+
+/* Hit area follows the pendant (JS sets transform). At least 44px. */
+.cord-handle {
+  position: fixed;
+  left: 85%;
+  top: 1.5px;
+  width: 52px;
+  height: 60px;
+  margin: -8px 0 0 -26px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: grab;
+  z-index: 52;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cord-handle[data-grabbing] {
+  cursor: grabbing;
+}
+
+.cord-handle:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/*
+ * Theme switch. The new theme is revealed from the slit down; the old snapshot is
+ * static. The luminous edge and the cord are separate groups so they stay above the
+ * reveal. Reveal and edge share duration and curve, so they never drift apart.
+ */
+::view-transition,
+::view-transition-group(*),
+::view-transition-image-pair(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  pointer-events: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition {
+  animation: drop var(--travel-ms) var(--travel-ease) both;
+}
+
+::view-transition-new(root) {
+  animation: none;
+  clip-path: inset(0 0 calc(var(--travel) - var(--drop)) 0);
+}
+
+::view-transition-old(edge),
+::view-transition-old(cord) {
+  display: none;
+}
+
+::view-transition-new(edge),
+::view-transition-new(cord) {
+  animation: none;
+}
+
+::view-transition-group(cord) {
+  animation: none;
+}
+
+::view-transition-group(edge) {
+  animation: edge-fade var(--travel-ms) linear both;
+  transform: translateY(var(--drop));
+}
+
+/* One animated value drives both the reveal and the edge, so they cannot drift apart. */
+@property --drop {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@keyframes drop {
+  from {
+    --drop: 0px;
+  }
+  to {
+    --drop: var(--travel);
+  }
+}
+
+@keyframes edge-fade {
+  0%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@custom-variant data-open {
+  &:where([data-state="open"]),
+  &:where([data-open]:not([data-open="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-closed {
+  &:where([data-state="closed"]),
+  &:where([data-closed]:not([data-closed="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-checked {
+  &:where([data-state="checked"]),
+  &:where([data-checked]:not([data-checked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-unchecked {
+  &:where([data-state="unchecked"]),
+  &:where([data-unchecked]:not([data-unchecked="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-selected {
+  &:where([data-selected="true"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-disabled {
+  &:where([data-disabled="true"]),
+  &:where([data-disabled]:not([data-disabled="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-active {
+  &:where([data-state="active"]),
+  &:where([data-active]:not([data-active="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-horizontal {
+  &:where([data-orientation="horizontal"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-vertical {
+  &:where([data-orientation="vertical"]) {
+    @slot;
+  }
+}
+
+@custom-variant data-entering {
+  &:where([data-entering]:not([data-entering="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-exiting {
+  &:where([data-exiting]:not([data-exiting="false"])) {
+    @slot;
+  }
+}
+
+@custom-variant data-highlighted {
+  &:where([data-highlighted]:not([data-highlighted="false"])) {
+    @slot;
+  }
+}
+@property --tw-animation-delay {
+  inherits: false;
+  syntax: "*";
+  initial-value: 0s;
+}
+@property --tw-animation-direction {
+  inherits: false;
+  syntax: "*";
+  initial-value: normal;
+}
+@property --tw-animation-duration {
+  inherits: false;
+  syntax: "*";
+}
+@property --tw-animation-fill-mode {
+  inherits: false;
+  syntax: "*";
+  initial-value: none;
+}
+@property --tw-animation-iteration-count {
+  inherits: false;
+  syntax: "*";
+  initial-value: 1;
+}
+@property --tw-enter-blur {
+  inherits: false;
+  syntax: "*";
+  initial-value: 0;
+}
+@property --tw-enter-opacity {
+  inherits: false;
+  syntax: "*";
+  initial-value: 1;
+}
+@property --tw-enter-rotate {
+  inherits: false;
+  syntax: "*";
+  initial-value: 0;
+}
+@property --tw-enter-scale {
+  inherits: false;
+  syntax: "*";
+  initial-value: 1;
+}
+@property --tw-enter-translate-x {
+  inherits: false;
+  syntax: "*";
+  initial-value: 0;
+}
+@property --tw-enter-translate-y {
+  inherits: false;
+  syntax: "*";
+  initial-value: 0;
+}
+@property --tw-exit-blur {
+  inherits: false;
+  syntax: "*";
+  initial-value: 0;
+}
+@property --tw-exit-opacity {
+  inherits: false;
+  syntax: "*";
+  initial-value: 1;
+}
+@property --tw-exit-rotate {
+  inherits: false;
+  syntax: "*";
+  initial-value: 0;
+}
+@property --tw-exit-scale {
+  inherits: false;
+  syntax: "*";
+  initial-value: 1;
+}
+@property --tw-exit-translate-x {
+  inherits: false;
+  syntax: "*";
+  initial-value: 0;
+}
+@property --tw-exit-translate-y {
+  inherits: false;
+  syntax: "*";
+  initial-value: 0;
+}
+
+@utility blur-in-* {
+  --tw-enter-blur: --value(--blur-*, [*]);
+}
+
+@utility blur-out-* {
+  --tw-exit-blur: --value(--blur-*, [*]);
+}
+
+@utility fade-in-* {
+  --tw-enter-opacity: --value(--percentage-*, [*]);
+}
+
+@utility fade-out-* {
+  --tw-exit-opacity: --value(--percentage-*, [*]);
+}
+
+@utility slide-in-from-bottom-* {
+  --tw-enter-translate-y: calc(--value(integer) * var(--spacing));
+}
+
+@utility slide-in-from-end-* {
+  &:where(:dir(ltr), [dir="ltr"], [dir="ltr"] *) {
+    --tw-enter-translate-x: calc(--value(integer) * var(--spacing));
+  }
+  &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    --tw-enter-translate-x: calc(--value(integer) * var(--spacing) * -1);
+  }
+}
+
+@utility slide-in-from-start-* {
+  &:where(:dir(ltr), [dir="ltr"], [dir="ltr"] *) {
+    --tw-enter-translate-x: calc(--value(integer) * var(--spacing) * -1);
+  }
+  &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    --tw-enter-translate-x: calc(--value(integer) * var(--spacing));
+  }
+}
+
+@utility slide-in-from-top-* {
+  --tw-enter-translate-y: calc(--value(integer) * var(--spacing) * -1);
+}
+
+@utility slide-out-to-bottom-* {
+  --tw-exit-translate-y: calc(--value(integer) * var(--spacing));
+}
+
+@utility slide-out-to-end-* {
+  &:where(:dir(ltr), [dir="ltr"], [dir="ltr"] *) {
+    --tw-exit-translate-x: calc(--value(integer) * var(--spacing));
+  }
+  &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    --tw-exit-translate-x: calc(--value(integer) * var(--spacing) * -1);
+  }
+}
+
+@utility slide-out-to-start-* {
+  &:where(:dir(ltr), [dir="ltr"], [dir="ltr"] *) {
+    --tw-exit-translate-x: calc(--value(integer) * var(--spacing) * -1);
+  }
+  &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+    --tw-exit-translate-x: calc(--value(integer) * var(--spacing));
+  }
+}
+
+@utility slide-out-to-top-* {
+  --tw-exit-translate-y: calc(--value(integer) * var(--spacing) * -1);
+}
+
+@utility spin-in-* {
+  --tw-enter-rotate: --value(--rotate-*, [*]);
+}
+
+@utility spin-out-* {
+  --tw-exit-rotate: --value(--rotate-*, [*]);
+}
+
+@utility zoom-in-* {
+  --tw-enter-scale: --value(--percentage-*, [*]);
+}
+
+@utility zoom-out-* {
+  --tw-exit-scale: --value(--percentage-*, [*]);
+}
