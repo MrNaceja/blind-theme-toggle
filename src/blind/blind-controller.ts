@@ -37,8 +37,8 @@ type Elements = {
   halo: HTMLElement;
   rope: SVGPathElement;
   ropeLit: SVGPathElement;
-  pendant: SVGGElement;
-  pendantLit: SVGElement;
+  handle: SVGGElement;
+  handleLit: SVGElement;
 };
 
 type Options = {
@@ -82,7 +82,7 @@ function createBlindController(els: Elements, options: Options) {
   }
 
   function render() {
-    const pendant = pendantPosition(blind);
+    const handle = pendantPosition(blind);
     // Smooth curve through the nodes: quadratic segments between link midpoints.
     const { xs, ys } = blind;
     let path = `M${xs[0]} ${ys[0]}`;
@@ -93,17 +93,17 @@ function createBlindController(els: Elements, options: Options) {
     els.rope.setAttribute("d", path);
     els.ropeLit.setAttribute("d", path);
     els.hit.setAttribute("d", path);
-    els.pendant.setAttribute(
+    els.handle.setAttribute(
       "transform",
-      `translate(${pendant.x.toFixed(2)} ${pendant.y.toFixed(2)}) rotate(${pendantTilt(blind).toFixed(2)})`,
+      `translate(${handle.x.toFixed(2)} ${handle.y.toFixed(2)}) rotate(${pendantTilt(blind).toFixed(2)})`,
     );
-    els.button.style.transform = `translate(${pendant.x}px, ${pendant.y}px)`;
+    els.button.style.transform = `translate(${handle.x}px, ${handle.y}px)`;
 
     const light = readLight(blind);
     const litStrength = lightsCord ? light.intensity : 0;
-    const pendantFalloff = Math.max(0, 1 - pendant.y / (light.reach * LIGHT_REACH_ON_CORD));
+    const handleFalloff = Math.max(0, 1 - handle.y / (light.reach * LIGHT_REACH_ON_CORD));
     els.ropeLit.style.opacity = String(litStrength * 0.9);
-    els.pendantLit.style.opacity = String(litStrength * pendantFalloff);
+    els.handleLit.style.opacity = String(litStrength * handleFalloff);
 
     if (!edgeFrozen) {
       els.slit.style.transform = `scaleY(${light.open})`;
@@ -204,14 +204,14 @@ function createBlindController(els: Elements, options: Options) {
     if (progress >= 1) release(true);
   }
 
-  // Holds the cord where it was touched (the pendant area holds the pendant), without a jump.
-  function beginGrab(event: PointerEvent, target: Element, onPendant: boolean) {
+  // Holds the cord where it was touched (the handle area holds the handle), without a jump.
+  function beginGrab(event: PointerEvent, target: Element, onHandle: boolean) {
     if (!event.isPrimary || event.button !== 0 || drag) return;
     skipTransition();
     syncEdgeTarget();
     auto = null;
     const point = toLocal(event);
-    grab(blind, onPendant ? LINKS : nearestNode(blind, point.x, point.y).node);
+    grab(blind, onHandle ? LINKS : nearestNode(blind, point.x, point.y).node);
     target.setPointerCapture(event.pointerId);
     (target as HTMLElement | SVGElement).dataset.grabbing = "";
     drag = {
@@ -280,18 +280,18 @@ function createBlindController(els: Elements, options: Options) {
   }
 
   // While a view transition runs, the page is not hit-testable: presses land on <html>.
-  // Catch the ones that land on the pendant or the cord and treat them as a grab (which skips the transition).
+  // Catch the ones that land on the handle or the cord and treat them as a grab (which skips the transition).
   function onPressDuringTransition(event: PointerEvent) {
     if (!transition || event.target === button || event.target === els.hit) return;
     const box = button.getBoundingClientRect();
-    const onPendant =
+    const onHandle =
       event.clientX >= box.left &&
       event.clientX <= box.right &&
       event.clientY >= box.top &&
       event.clientY <= box.bottom;
     const point = toLocal(event);
-    if (onPendant || distanceToRope(blind, point.x, point.y) <= GRAB_REACH) {
-      beginGrab(event, onPendant ? button : els.hit, onPendant);
+    if (onHandle || distanceToRope(blind, point.x, point.y) <= GRAB_REACH) {
+      beginGrab(event, onHandle ? button : els.hit, onHandle);
     }
   }
 

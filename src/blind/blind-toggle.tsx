@@ -1,3 +1,4 @@
+import { Moon, Sun } from "@keyline-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { createBlindController } from "./blind-controller.ts";
@@ -17,8 +18,8 @@ function BlindToggle() {
   const hitRef = useRef<SVGPathElement>(null);
   const ropeRef = useRef<SVGPathElement>(null);
   const ropeLitRef = useRef<SVGPathElement>(null);
-  const pendantRef = useRef<SVGGElement>(null);
-  const pendantLitRef = useRef<SVGRectElement>(null);
+  const handleRef = useRef<SVGGElement>(null);
+  const handleLitRef = useRef<SVGGElement>(null);
 
   useEffect(() => {
     const destroy = createBlindController(
@@ -30,8 +31,8 @@ function BlindToggle() {
         halo: haloRef.current!,
         rope: ropeRef.current!,
         ropeLit: ropeLitRef.current!,
-        pendant: pendantRef.current!,
-        pendantLit: pendantLitRef.current!,
+        handle: handleRef.current!,
+        handleLit: handleLitRef.current!,
       },
       {
         getTheme: () => themeRef.current,
@@ -80,17 +81,14 @@ function BlindToggle() {
           <g transform={`translate(${CORD_BOX.width / 2} 0)`}>
             <path ref={ropeRef} className="cord-line" />
             <path ref={ropeLitRef} className="cord-line cord-line-lit" />
-            <g ref={pendantRef}>
-              <rect className="pendant" x="-3" y="0" width="6" height="15" rx="3" />
-              <rect
-                ref={pendantLitRef}
-                className="pendant-lit"
-                x="-3"
-                y="0"
-                width="6"
-                height="15"
-                rx="3"
-              />
+            <g ref={handleRef}>
+              <circle className="handle-face" cx="0" cy="11" r="11" />
+              <g ref={handleLitRef} className="handle-lit">
+                <circle cx="0" cy="11" r="11" />
+              </g>
+              <g className="handle-icon" transform="translate(-7 4)">
+                {theme === EnumTheme.DARK ? <Moon size={14} /> : <Sun size={14} />}
+              </g>
             </g>
           </g>
         </svg>

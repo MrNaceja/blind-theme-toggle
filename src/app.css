@@ -27,6 +27,7 @@
 
   /* Cord: one mid neutral that reads on both themes, so it never flips mid-transition. */
   --cord: oklch(0.556 0 0);
+  --cord-contrast: oklch(0.985 0 0);
   --chart-1: var(--color-blue-300);
   --chart-2: var(--color-blue-500);
   --chart-3: var(--color-blue-600);
@@ -723,13 +724,21 @@ body {
   opacity: 0;
 }
 
-.pendant {
+/* Handle: a disc at the cord tip, with the current theme icon centered in it. */
+.handle-face {
   fill: var(--cord);
 }
 
-.pendant-lit {
-  fill: #fff;
+/* Light from the slit touches the handle rim. */
+.handle-lit {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.25;
   opacity: 0;
+}
+
+.handle-icon {
+  color: var(--cord-contrast);
 }
 
 .cord-hit {
@@ -754,7 +763,7 @@ body {
   cursor: grabbing;
 }
 
-/* Hit area follows the pendant (JS sets transform). At least 44px. */
+/* Hit area follows the handle (JS sets transform). At least 44px. */
 .cord-handle {
   position: fixed;
   left: 85%;
