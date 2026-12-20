@@ -4,6 +4,8 @@
 
 Um experimento: e se trocar de tema fosse como puxar a cordinha de uma persiana? Quanto mais você puxa, mais luz vaza pela fresta no topo da página. Ao soltar depois do limite, o novo tema desce até embaixo.
 
+**[Experimente no navegador](https://mrnaceja.github.io/blind-theme-toggle/)**
+
 ![Uma corda pendurada no topo da página é puxada duas vezes: no tema escuro a luz vaza pela fresta e o tema claro desce; depois acontece o inverso](docs/images/demo.gif)
 
 | Puxando no escuro                                                                  | No meio da troca                                                                     | Puxando no claro                                                                                  |

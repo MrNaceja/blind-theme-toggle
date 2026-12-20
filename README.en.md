@@ -4,6 +4,8 @@
 
 An experiment: what if switching themes felt like pulling the cord of a window blind? The further you pull, the more light leaks through the gap at the top of the page. Let go past the limit and the new theme drops all the way down.
 
+**[Try it in your browser](https://mrnaceja.github.io/blind-theme-toggle/)**
+
 ![A cord hanging from the top of the page is pulled twice: in the dark theme light leaks through the gap and the light theme drops down; then the reverse happens](docs/images/demo.gif)
 
 | Pulling in the dark                                                                        | Halfway through                                                                    | Pulling in the light                                                                                          |
